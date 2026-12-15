@@ -69,6 +69,7 @@ class Def1_CreateAmendQuarterlyPeriodTypeControllerISpec extends IntegrationBase
 
         val response: WSResponse = await(request().put(requestBodyJson))
         response.status shouldBe NO_CONTENT
+        response.header("X-CorrelationId").nonEmpty shouldBe true
       }
     }
 
@@ -95,6 +96,7 @@ class Def1_CreateAmendQuarterlyPeriodTypeControllerISpec extends IntegrationBase
             val response: WSResponse = await(request().put(requestBody))
             response.json shouldBe Json.toJson(expectedBody)
             response.status shouldBe expectedStatus
+            response.header("X-CorrelationId").nonEmpty shouldBe true
           }
         }
 
@@ -121,6 +123,7 @@ class Def1_CreateAmendQuarterlyPeriodTypeControllerISpec extends IntegrationBase
             val response: WSResponse = await(request().put(requestBodyJson))
             response.json shouldBe Json.toJson(expectedBody)
             response.status shouldBe expectedStatus
+            response.header("X-CorrelationId").nonEmpty shouldBe true
           }
         }
 
