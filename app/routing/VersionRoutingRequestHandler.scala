@@ -16,13 +16,16 @@
 
 package routing
 
+import api.controllers.RequestContext.CorrelationIdKey
+import api.controllers.ResultHeaders.withStandardApiHeaders
 import api.models.errors.{InvalidAcceptHeaderError, UnsupportedVersionError}
 import config.AppConfig
 import play.api.http.{DefaultHttpRequestHandler, HttpConfiguration, HttpErrorHandler, HttpFilters}
 import play.api.libs.json.Json
-import play.api.mvc.{DefaultActionBuilder, Handler, RequestHeader, Results}
+import play.api.mvc.*
 import play.api.routing.Router
 import play.core.DefaultWebCommands
+import utils.IdGenerator
 
 import javax.inject.{Inject, Provider, Singleton}
 
@@ -32,7 +35,8 @@ class VersionRoutingRequestHandler @Inject() (versionRoutingMap: VersionRoutingM
                                               httpConfiguration: HttpConfiguration,
                                               config: AppConfig,
                                               filters: HttpFilters,
-                                              action: DefaultActionBuilder)
+                                              action: DefaultActionBuilder,
+                                              idGenerator: IdGenerator)
     extends DefaultHttpRequestHandler(
       webCommands = new DefaultWebCommands,
       optDevContext = None,
@@ -42,11 +46,20 @@ class VersionRoutingRequestHandler @Inject() (versionRoutingMap: VersionRoutingM
       filters = filters.filters
     ) {
 
-  private val unsupportedVersionAction = action(Results.NotFound(Json.toJson(UnsupportedVersionError)))
+  private def unsupportedVersionAction(implicit correlationId: String): Action[AnyContent] =
+    action(Results.NotFound(UnsupportedVersionError.asJson).withStandardApiHeaders(correlationId))
 
-  private val invalidAcceptHeaderError = action(Results.NotAcceptable(Json.toJson(InvalidAcceptHeaderError)))
+  private def invalidAcceptHeaderError(implicit correlationId: String): Action[AnyContent] =
+    action(Results.NotAcceptable(InvalidAcceptHeaderError.asJson).withStandardApiHeaders(correlationId))
+
+  override def handlerForRequest(request: RequestHeader): (RequestHeader, Handler) = {
+    val correlationId: String                   = idGenerator.generateCorrelationId
+    val requestWithCorrelationId: RequestHeader = request.addAttr(CorrelationIdKey, correlationId)
+    super.handlerForRequest(requestWithCorrelationId)
+  }
 
   override def routeRequest(request: RequestHeader): Option[Handler] = {
+    implicit val correlationId: String = request.attrs.get(CorrelationIdKey).getOrElse(idGenerator.generateCorrelationId)
 
     def documentHandler: Option[Handler] = routeWith(versionRoutingMap.defaultRouter)(request)
 
