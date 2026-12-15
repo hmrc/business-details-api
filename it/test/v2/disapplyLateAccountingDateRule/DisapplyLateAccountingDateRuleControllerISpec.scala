@@ -60,6 +60,7 @@ class DisapplyLateAccountingDateRuleControllerISpec extends IntegrationBaseSpec 
 
         val response: WSResponse = await(request().post(JsObject.empty))
         response.status shouldBe NO_CONTENT
+        response.header("X-CorrelationId").nonEmpty shouldBe true
       }
 
       "a valid request is made with the current tax year and suspendTemporalValidations is true" in new Test {
@@ -81,6 +82,7 @@ class DisapplyLateAccountingDateRuleControllerISpec extends IntegrationBaseSpec 
 
         val response: WSResponse = await(request().post(JsObject.empty))
         response.status shouldBe NO_CONTENT
+        response.header("X-CorrelationId").nonEmpty shouldBe true
       }
     }
 
@@ -106,6 +108,7 @@ class DisapplyLateAccountingDateRuleControllerISpec extends IntegrationBaseSpec 
 
               val response: WSResponse = await(request().post(JsObject.empty))
               response.status shouldBe expectedStatus
+              response.header("X-CorrelationId").nonEmpty shouldBe true
             }
           }
 
@@ -135,6 +138,7 @@ class DisapplyLateAccountingDateRuleControllerISpec extends IntegrationBaseSpec 
             val response: WSResponse = await(request().post(JsObject.empty))
             response.json shouldBe Json.toJson(expectedBody)
             response.status shouldBe expectedStatus
+            response.header("X-CorrelationId").nonEmpty shouldBe true
           }
         }
 

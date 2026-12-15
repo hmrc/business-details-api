@@ -32,7 +32,7 @@ class RetrieveLateAccountingDateRuleController @Inject() (
     service: RetrieveLateAccountingDateRuleService,
     validatorFactory: RetrieveLateAccountingDateRuleValidatorFactory,
     cc: ControllerComponents,
-    idGenerator: IdGenerator
+    val idGenerator: IdGenerator
 )(implicit appConfig: AppConfig, ec: ExecutionContext)
     extends AuthorisedController(cc) {
   val endpointName = "retrieve-late-accounting-date-rule"

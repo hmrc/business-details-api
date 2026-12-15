@@ -21,7 +21,6 @@ import api.controllers.ResultHeaders.withStandardApiHeaders
 import api.models.errors.{InvalidAcceptHeaderError, UnsupportedVersionError}
 import config.AppConfig
 import play.api.http.{DefaultHttpRequestHandler, HttpConfiguration, HttpErrorHandler, HttpFilters}
-import play.api.libs.json.Json
 import play.api.mvc.*
 import play.api.routing.Router
 import play.core.DefaultWebCommands

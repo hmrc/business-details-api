@@ -32,7 +32,7 @@ class ListAllBusinessesController @Inject() (
     service: ListAllBusinessesService,
     validatorFactory: ListAllBusinessDetailsValidatorFactory,
     cc: ControllerComponents,
-    idGenerator: IdGenerator
+    val idGenerator: IdGenerator
 )(implicit appConfig: AppConfig, ec: ExecutionContext)
     extends AuthorisedController(cc) {
 

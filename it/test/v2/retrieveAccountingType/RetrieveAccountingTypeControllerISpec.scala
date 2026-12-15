@@ -50,6 +50,7 @@ class RetrieveAccountingTypeControllerISpec extends IntegrationBaseSpec {
         response.status shouldBe OK
         response.body shouldBe responseBodyAccountingDetailsData.toString()
         response.header("Content-Type") shouldBe Some("application/json")
+        response.header("X-CorrelationId").nonEmpty shouldBe true
       }
     }
 
@@ -76,6 +77,7 @@ class RetrieveAccountingTypeControllerISpec extends IntegrationBaseSpec {
             val response: WSResponse = await(request().get())
             response.json shouldBe Json.toJson(expectedBody)
             response.status shouldBe expectedStatus
+            response.header("X-CorrelationId").nonEmpty shouldBe true
           }
         }
 
@@ -102,6 +104,7 @@ class RetrieveAccountingTypeControllerISpec extends IntegrationBaseSpec {
             val response: WSResponse = await(request().get())
             response.json shouldBe Json.toJson(expectedBody)
             response.status shouldBe expectedStatus
+            response.header("X-CorrelationId").nonEmpty shouldBe true
           }
         }
 

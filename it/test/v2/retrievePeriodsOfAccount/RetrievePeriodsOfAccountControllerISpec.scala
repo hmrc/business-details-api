@@ -42,6 +42,7 @@ class RetrievePeriodsOfAccountControllerISpec extends IntegrationBaseSpec {
         response.status shouldBe OK
         response.json shouldBe fullMtdJson
         response.header("Content-Type") shouldBe Some("application/json")
+        response.header("X-CorrelationId").nonEmpty shouldBe true
       }
     }
 
@@ -67,6 +68,7 @@ class RetrievePeriodsOfAccountControllerISpec extends IntegrationBaseSpec {
             val response: WSResponse = await(request().get())
             response.status shouldBe expectedStatus
             response.json shouldBe Json.toJson(expectedBody)
+            response.header("X-CorrelationId").nonEmpty shouldBe true
           }
         }
 
@@ -95,6 +97,7 @@ class RetrievePeriodsOfAccountControllerISpec extends IntegrationBaseSpec {
             val response: WSResponse = await(request().get())
             response.status shouldBe expectedStatus
             response.json shouldBe Json.toJson(expectedBody)
+            response.header("X-CorrelationId").nonEmpty shouldBe true
           }
         }
 

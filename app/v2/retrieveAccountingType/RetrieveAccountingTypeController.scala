@@ -32,7 +32,7 @@ class RetrieveAccountingTypeController @Inject() (
     service: RetrieveAccountingTypeService,
     validatorFactory: RetrieveAccountingTypeValidatorFactory,
     cc: ControllerComponents,
-    idGenerator: IdGenerator
+    val idGenerator: IdGenerator
 )(implicit appConfig: AppConfig, ec: ExecutionContext)
     extends AuthorisedController(cc) {
   val endpointName = "retrieve-accounting-type"

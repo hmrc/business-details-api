@@ -47,6 +47,7 @@ class CreateUpdatePeriodsOfAccountControllerISpec extends IntegrationBaseSpec wi
         val response: WSResponse = await(request().put(validFullRequestBodyJson))
         response.status shouldBe NO_CONTENT
         response.body shouldBe ""
+        response.header("X-CorrelationId").nonEmpty shouldBe true
       }
     }
 
@@ -103,6 +104,7 @@ class CreateUpdatePeriodsOfAccountControllerISpec extends IntegrationBaseSpec wi
             response.status shouldBe expectedStatus
             response.json shouldBe Json.toJson(expectedBodyJson)
             response.header("Content-Type") shouldBe Some("application/json")
+            response.header("X-CorrelationId").nonEmpty shouldBe true
           }
         }
 
@@ -173,6 +175,7 @@ class CreateUpdatePeriodsOfAccountControllerISpec extends IntegrationBaseSpec wi
             response.status shouldBe expectedStatus
             response.json shouldBe Json.toJson(expectedBody)
             response.header("Content-Type") shouldBe Some("application/json")
+            response.header("X-CorrelationId").nonEmpty shouldBe true
           }
         }
 
