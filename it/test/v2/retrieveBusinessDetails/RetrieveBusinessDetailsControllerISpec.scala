@@ -44,6 +44,7 @@ class RetrieveBusinessDetailsControllerISpec extends IntegrationBaseSpec {
         response.status shouldBe OK
         response.json shouldBe fullMtdJson("XAIS12345678901", "self-employment")
         response.header("Content-Type") shouldBe Some("application/json")
+        response.header("X-CorrelationId").nonEmpty shouldBe true
       }
 
       "any valid request is made and multiple business data are returned" in new Test {
@@ -61,6 +62,7 @@ class RetrieveBusinessDetailsControllerISpec extends IntegrationBaseSpec {
         response.status shouldBe OK
         response.json shouldBe fullMtdJson("XAIS12345671111", "self-employment")
         response.header("Content-Type") shouldBe Some("application/json")
+        response.header("X-CorrelationId").nonEmpty shouldBe true
       }
 
       "any valid request is made and a single property data is returned" in new Test {
@@ -79,6 +81,7 @@ class RetrieveBusinessDetailsControllerISpec extends IntegrationBaseSpec {
         response.status shouldBe OK
         response.json shouldBe updatedMtdJson("XPIS12345678901", "uk-property")
         response.header("Content-Type") shouldBe Some("application/json")
+        response.header("X-CorrelationId").nonEmpty shouldBe true
       }
 
       "any valid request is made and multiple property data are returned" in new Test {
@@ -96,6 +99,7 @@ class RetrieveBusinessDetailsControllerISpec extends IntegrationBaseSpec {
         response.status shouldBe OK
         response.json shouldBe updatedMtdJson("XFIS12345678903", "foreign-property")
         response.header("Content-Type") shouldBe Some("application/json")
+        response.header("X-CorrelationId").nonEmpty shouldBe true
       }
     }
 
@@ -116,6 +120,7 @@ class RetrieveBusinessDetailsControllerISpec extends IntegrationBaseSpec {
             val response: WSResponse = await(request().get())
             response.status shouldBe expectedStatus
             response.json shouldBe Json.toJson(expectedBody)
+            response.header("X-CorrelationId").nonEmpty shouldBe true
           }
         }
 
@@ -142,6 +147,7 @@ class RetrieveBusinessDetailsControllerISpec extends IntegrationBaseSpec {
             val response: WSResponse = await(request().get())
             response.status shouldBe expectedStatus
             response.json shouldBe Json.toJson(expectedBody)
+            response.header("X-CorrelationId").nonEmpty shouldBe true
           }
         }
 

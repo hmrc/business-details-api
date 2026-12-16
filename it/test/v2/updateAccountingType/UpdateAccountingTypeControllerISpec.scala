@@ -69,6 +69,7 @@ class UpdateAccountingTypeControllerISpec extends IntegrationBaseSpec {
 
         val response: WSResponse = await(request().put(requestBodyJson))
         response.status shouldBe NO_CONTENT
+        response.header("X-CorrelationId").nonEmpty shouldBe true
       }
 
       "a valid request is made with the current tax year" in new Test {
@@ -90,6 +91,7 @@ class UpdateAccountingTypeControllerISpec extends IntegrationBaseSpec {
 
         val response: WSResponse = await(request().put(requestBodyJson))
         response.status shouldBe NO_CONTENT
+        response.header("X-CorrelationId").nonEmpty shouldBe true
       }
     }
 
@@ -116,6 +118,7 @@ class UpdateAccountingTypeControllerISpec extends IntegrationBaseSpec {
             val response: WSResponse = await(request().put(requestBody))
             response.json shouldBe Json.toJson(expectedBody)
             response.status shouldBe expectedStatus
+            response.header("X-CorrelationId").nonEmpty shouldBe true
           }
         }
 
@@ -144,6 +147,7 @@ class UpdateAccountingTypeControllerISpec extends IntegrationBaseSpec {
             val response: WSResponse = await(request().put(requestBodyJson))
             response.json shouldBe Json.toJson(expectedBody)
             response.status shouldBe expectedStatus
+            response.header("X-CorrelationId").nonEmpty shouldBe true
           }
         }
 

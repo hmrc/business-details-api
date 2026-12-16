@@ -59,6 +59,7 @@ class WithdrawLateAccountingDateRuleControllerISpec extends IntegrationBaseSpec 
 
         val response: WSResponse = await(request().delete())
         response.status shouldBe NO_CONTENT
+        response.header("X-CorrelationId").nonEmpty shouldBe true
       }
 
       "a valid request is made with the current tax year and suspendTemporalValidations is true" in new Test {
@@ -80,6 +81,7 @@ class WithdrawLateAccountingDateRuleControllerISpec extends IntegrationBaseSpec 
 
         val response: WSResponse = await(request().delete())
         response.status shouldBe NO_CONTENT
+        response.header("X-CorrelationId").nonEmpty shouldBe true
       }
     }
     
@@ -105,6 +107,7 @@ class WithdrawLateAccountingDateRuleControllerISpec extends IntegrationBaseSpec 
 
               val response: WSResponse = await(request().delete())
               response.status shouldBe expectedStatus
+              response.header("X-CorrelationId").nonEmpty shouldBe true
             }
           }
 
@@ -134,6 +137,7 @@ class WithdrawLateAccountingDateRuleControllerISpec extends IntegrationBaseSpec 
             val response: WSResponse = await(request().delete())
             response.json shouldBe Json.toJson(expectedBody)
             response.status shouldBe expectedStatus
+            response.header("X-CorrelationId").nonEmpty shouldBe true
           }
         }
 

@@ -26,8 +26,7 @@ trait MockIdGenerator extends TestSuite with MockFactory {
 
   object MockIdGenerator {
 
-    def generateCorrelationId: CallHandler[String] =
-      (() => mockIdGenerator.generateCorrelationId()).expects()
+    def generateCorrelationId: CallHandler[String] = (() => mockIdGenerator.generateCorrelationId).expects()
 
   }
 

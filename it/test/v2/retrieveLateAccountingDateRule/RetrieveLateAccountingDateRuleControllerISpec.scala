@@ -61,6 +61,7 @@ class RetrieveLateAccountingDateRuleControllerISpec extends IntegrationBaseSpec 
             response.json shouldBe expectedBody.asJson
             response.status shouldBe expectedStatus
             response.header("Content-Type") shouldBe Some("application/json")
+            response.header("X-CorrelationId").nonEmpty shouldBe true
           }
         }
 

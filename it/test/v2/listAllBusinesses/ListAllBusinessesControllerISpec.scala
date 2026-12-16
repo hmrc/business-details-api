@@ -48,6 +48,7 @@ class ListAllBusinessesControllerISpec extends IntegrationBaseSpec {
         response.status shouldBe OK
         response.json shouldBe responseBodyBusinessData
         response.header("Content-Type") shouldBe Some("application/json")
+        response.header("X-CorrelationId").nonEmpty shouldBe true
       }
 
       "any valid request is made and downstream only returns propertyData" in new ListAllBusinessesControllerTest {
@@ -63,6 +64,7 @@ class ListAllBusinessesControllerISpec extends IntegrationBaseSpec {
         response.status shouldBe OK
         response.json shouldBe responseBodyPropertyData
         response.header("Content-Type") shouldBe Some("application/json")
+        response.header("X-CorrelationId").nonEmpty shouldBe true
       }
 
       "any valid request is made and downstream returns both businessData and propertyData" in new ListAllBusinessesControllerTest {
@@ -78,6 +80,7 @@ class ListAllBusinessesControllerISpec extends IntegrationBaseSpec {
         response.status shouldBe OK
         response.json shouldBe responseBodyBothData
         response.header("Content-Type") shouldBe Some("application/json")
+        response.header("X-CorrelationId").nonEmpty shouldBe true
       }
     }
 
@@ -97,6 +100,7 @@ class ListAllBusinessesControllerISpec extends IntegrationBaseSpec {
             val response: WSResponse = await(request().get())
             response.status shouldBe expectedStatus
             response.json shouldBe Json.toJson(expectedBody)
+            response.header("X-CorrelationId").nonEmpty shouldBe true
           }
         }
 
@@ -122,6 +126,7 @@ class ListAllBusinessesControllerISpec extends IntegrationBaseSpec {
             val response: WSResponse = await(request().get())
             response.status shouldBe expectedStatus
             response.json shouldBe Json.toJson(expectedBody)
+            response.header("X-CorrelationId").nonEmpty shouldBe true
           }
         }
 
